@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setoran Harian — VocLab</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffe58f" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar stagger" style="--i: 0">
+      <a href="index.html" class="pill-btn link-reset">← Beranda</a>
+      <div class="topbar-actions">
+        <span class="manga-tag tag-yellow" id="streak-badge">🔥 0 hari</span>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Ganti mode terang/gelap">🌙</button>
+      </div>
+    </header>
+
+    <!-- Ringkasan & Kontrol Target -->
+    <section class="setoran-header stagger" style="--i: 1">
+      <div class="setoran-title-row">
+        <div>
+          <span class="manga-tag tag-pink" id="day-label-badge">SETORAN HARI INI</span>
+          <h1 class="setoran-heading">Jalur Minggu 1–8: Daily → Data & AI</h1>
+        </div>
+
+        <div class="target-picker" aria-label="Pilih target kata harian">
+          <span class="target-label">Target/hari:</span>
+          <button type="button" class="target-chip" data-target="5">5</button>
+          <button type="button" class="target-chip" data-target="6">6</button>
+          <button type="button" class="target-chip" data-target="7">7</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar Harian -->
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-text">0 / 5 kata hafal</span>
+          <span id="carry-info-text"></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Switch Mode -->
+      <div class="mode-switch">
+        <button type="button" id="tab-list" class="mode-btn active">📋 Lihat Semua</button>
+        <button type="button" id="tab-focus" class="mode-btn">🎯 Mode Ngafal (1 per 1)</button>
+      </div>
+    </section>
+
+    <!-- MODE 1: DAFTAR SEMUA KATA (STAGGER) -->
+    <section id="view-list">
+      <div id="vocab-list-grid" class="vocab-list-grid"></div>
+
+      <div class="list-footer-cta stagger" style="--i: 2">
+        <button type="button" id="btn-start-focus" class="btn-primary">
+          Mulai Mode Ngafal (1 per 1) →
+        </button>
+        <button type="button" id="btn-complete-day" class="btn-secondary" disabled>
+          Ceklis Hari Ini Selesai ✓
+        </button>
+      </div>
+      <p id="complete-hint" class="hint-text"></p>
+    </section>
+
+    <!-- MODE 2: NGAFAL 1 PER 1 (SLIDE CARD) -->
+    <section id="view-focus" class="hidden">
+      <div class="focus-stage">
+        <div class="focus-counter-row">
+          <span id="focus-counter" class="manga-tag tag-sky">1 / 5</span>
+          <span id="focus-status-pill" class="manga-tag">Belum dicentang</span>
+        </div>
+
+        <article id="focus-card" class="focus-card">
+          <div id="stamp-overlay" class="stamp-overlay hidden">HAFAL! ★</div>
+
+          <div class="focus-tags" id="focus-tags"></div>
+          <h2 id="focus-word" class="focus-word">prepare</h2>
+
+          <button type="button" id="btn-reveal" class="btn-reveal">👀 Lihat Arti & Contoh</button>
+
+          <div id="focus-meaning-box" class="focus-meaning-box hidden">
+            <p id="focus-meaning" class="focus-meaning"></p>
+            <p id="focus-example" class="focus-example"></p>
+            <p id="focus-example-id" class="focus-example-id"></p>
+          </div>
+        </article>
+
+        <div class="focus-actions">
+          <button type="button" id="btn-focus-prev" class="icon-btn" title="Kartu sebelumnya">←</button>
+          <button type="button" id="btn-focus-later" class="btn-later">↻ Besok aja</button>
+          <button type="button" id="btn-focus-know" class="btn-know">✓ Udah Hafal!</button>
+        </div>
+        <p class="hint-text">Shortcut laptop: <strong>Spasi</strong> buka arti • <strong>→ / Enter</strong> Hafal • <strong>←</strong> Besok aja</p>
+      </div>
+
+      <!-- Ringkasan Akhir Sesi -->
+      <div id="focus-summary" class="summary-card hidden"></div>
+    </section>
+  </div>
+
+  <script src="data-vocab.js"></script>
+  <script src="data-vocab-extra.js"></script>
+  <script src="setoran.js"></script>
+  <script src="speech.js"></script>
+  <script src="pwa.js"></script>
+  <script src="vocab-notes.js"></script>
+</body>
+</html>

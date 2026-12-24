@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip & Backup JSON — VocLab</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffe58f" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar stagger" style="--i: 0">
+      <a href="index.html" class="pill-btn link-reset">← Beranda</a>
+      <div class="topbar-actions">
+        <a href="recall.html" class="pill-btn link-reset">🎯 Recall</a>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Ganti mode terang/gelap">🌙</button>
+      </div>
+    </header>
+
+    <!-- Header & Statistik -->
+    <section class="setoran-header stagger" style="--i: 1">
+      <span class="manga-tag tag-lavender">LOCAL-FIRST VAULT</span>
+      <h1 class="setoran-heading">Arsip & Backup JSON</h1>
+      <p class="level-sub">
+        Semua progres tersimpan privat di browsermu tanpa email. Rutin simpan cadangan <code>.json</code> agar aman saat pindah perangkat.
+      </p>
+
+      <div class="stats-mini-grid">
+        <div class="stat-tile card-mint-soft">
+          <span class="stat-label">Hafal (Paten)</span>
+          <strong id="stat-paten">0</strong>
+        </div>
+        <div class="stat-tile card-yellow-soft">
+          <span class="stat-label">Antre Ulang</span>
+          <strong id="stat-ragu">0</strong>
+        </div>
+        <div class="stat-tile card-pink-soft">
+          <span class="stat-label">Kata Pribadi</span>
+          <strong id="stat-custom">0</strong>
+        </div>
+        <div class="stat-tile card-sky-soft">
+          <span class="stat-label">Backup Terakhir</span>
+          <strong id="stat-backup">Belum</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL BACKUP JSON -->
+    <section class="archive-section stagger" style="--i: 2">
+      <div class="section-head-row">
+        <h2>💾 Cadangan Data (.json)</h2>
+        <span id="backup-count-badge" class="manga-tag">0× backup</span>
+      </div>
+      <p id="backup-status-text" class="level-sub"></p>
+
+      <div class="backup-btn-row">
+        <button type="button" id="btn-export" class="btn-primary">↓ Export Backup (.json)</button>
+        <button type="button" id="btn-share-backup" class="btn-secondary hidden">↗ Bagikan Backup</button>
+        <label for="input-import" class="pill-btn link-reset import-trigger">↑ Import / Restore (.json)</label>
+        <input type="file" id="input-import" accept=".json,application/json" hidden />
+        <button type="button" id="btn-reset-all" class="btn-danger-ghost">🗑 Reset Progres</button>
+      </div>
+    </section>
+
+    <!-- PANEL + TAMBAH KOSAKATA PRIBADI -->
+    <section class="archive-section stagger" style="--i: 3">
+      <div class="section-head-row">
+        <h2>➕ Tambah Kosakata Pribadi</h2>
+        <span class="manga-tag tag-pink">OPSIONAL</span>
+      </div>
+      <p class="level-sub">
+        Menemukan istilah asing di modul kuliah, pesan error, atau video? Catat di sini — otomatis ikut masuk ke <strong>Recall Quiz</strong> dan file backup.
+      </p>
+
+      <form id="custom-vocab-form" class="custom-form" autocomplete="off">
+        <div class="form-row-2">
+          <input type="text" id="cv-word" class="manga-input" placeholder="Kata Inggris (cth: endpoint) *" required />
+          <input type="text" id="cv-meaning" class="manga-input" placeholder="Arti Indonesia *" required />
+        </div>
+        <div class="form-row-2">
+          <select id="cv-level" class="status-select" aria-label="Level kosakata">
+            <option value="1">Level 1 — Daily Basic</option>
+            <option value="2">Level 2 — Campus & Digital</option>
+            <option value="3" selected>Level 3 — Tech & IT Core</option>
+            <option value="4">Level 4 — Docs & Error</option>
+          </select>
+          <select id="cv-category" class="status-select" aria-label="Kategori kosakata">
+            <option value="verb">Verb</option>
+            <option value="makanan">Makanan</option>
+            <option value="minuman">Minuman</option>
+            <option value="harian">Harian</option>
+            <option value="kampus">Kampus</option>
+            <option value="digital">Digital</option>
+            <option value="it-core" selected>IT Core</option>
+            <option value="database">Database</option>
+            <option value="programming">Programming</option>
+            <option value="networking">Networking</option>
+            <option value="docs-error">Docs & Error</option>
+            <option value="oop">OOP</option>
+            <option value="data-structure">Struktur Data</option>
+            <option value="rpl">RPL & Agile</option>
+<option value="terminal">Terminal & Cloud</option>
+<option value="data-ai">Data & AI</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <input type="text" id="cv-example" class="manga-input" placeholder="Contoh kalimat Inggris (opsional)" />
+          <input type="text" id="cv-example-id" class="manga-input" placeholder="Terjemahan kalimat (opsional)" />
+        </div>
+        <button type="submit" class="btn-primary">Simpan Kosakata Pribadi ★</button>
+      </form>
+
+      <div id="custom-vocab-list" class="custom-list"></div>
+    </section>
+
+    <!-- PANEL RIWAYAT KUIS RECALL -->
+    <section class="archive-section stagger" style="--i: 4">
+      <div class="section-head-row">
+        <h2>🏆 Riwayat Kuis Recall</h2>
+        <span id="quiz-history-count" class="manga-tag tag-yellow">0 sesi</span>
+      </div>
+      <div id="quiz-history-list" class="history-list"></div>
+    </section>
+
+    <!-- PANEL ARSIP PROGRESS KATA -->
+    <section class="archive-section stagger" style="--i: 5">
+      <div class="section-head-row">
+        <h2>📚 Arsip Kosakata Tercatat</h2>
+        <span id="archive-count-text" class="manga-tag tag-sky">0 kata</span>
+      </div>
+
+      <div class="filter-top-controls">
+        <input type="search" id="archive-search" class="manga-input search-input" placeholder="🔍 Cari di arsip..." />
+        <div class="chip-wrap" id="archive-status-tabs">
+          <button type="button" class="filter-chip active" data-filter="all">Semua</button>
+          <button type="button" class="filter-chip" data-filter="paten">✓ Paten</button>
+          <button type="button" class="filter-chip" data-filter="ragu">↻ Ragu</button>
+        </div>
+      </div>
+
+      <div id="archive-word-list" class="archive-word-list"></div>
+    </section>
+  </div>
+
+  <script src="data-vocab.js"></script>
+  <script src="data-vocab-extra.js"></script>
+  <script src="arsip.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recall Quiz — VocLab</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffe58f" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar stagger" style="--i: 0">
+      <a href="index.html" class="pill-btn link-reset">← Beranda</a>
+      <div class="topbar-actions">
+        <a href="arsip.html" class="pill-btn link-reset">💾 Arsip</a>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Ganti mode terang/gelap">🌙</button>
+      </div>
+    </header>
+
+    <!-- PANEL 1: PENGATURAN KUIS -->
+    <section id="quiz-setup-view" class="stagger" style="--i: 1">
+      <div class="setoran-header">
+        <span class="manga-tag tag-yellow">DAY 7 RECALL</span>
+        <h1 class="setoran-heading">Uji Ingatan Mingguan</h1>
+        <p class="level-sub">
+          Jawab tanpa mengintip biar kosakata benar-benar nempel! Kata yang salah otomatis masuk daftar <strong>↻ Ragu</strong>.
+        </p>
+      </div>
+
+      <div class="quiz-setup-card">
+        <div class="setup-group">
+          <label class="setup-label" for="quiz-scope">1. Pilih Cakupan Kosakata</label>
+          <select id="quiz-scope" class="status-select full-width">
+            <option value="week-1">Minggu 1 (Daily → Pengantar IT)</option>
+            <option value="week-2">Minggu 2 (UI/UX, File & Database)</option>
+            <option value="week-3">Minggu 3 (Logic, Git & Networking)</option>
+            <option value="week-4">Minggu 4 (API, Security, Docs & Error)</option>
+            <option value="week-5">Minggu 5 (OOP, Struktur Data & Algoritma)</option>
+            <option value="week-6">Minggu 6 (RPL, Agile & Testing)</option>
+            <option value="week-7">Minggu 7 (Terminal, Linux, Hosting & Cloud)</option>
+            <option value="week-8">Minggu 8 (Data Analysis, Statistika & AI)</option>
+            <option value="studied">Semua Kata yang Sudah Tercatat</option>
+            <option value="wrong">Khusus Kata Ragu / Pernah Salah</option>
+            <option value="all">Semua Bank Kata (Minggu 1–4 + Pribadi)</option>
+          </select>
+          <p id="scope-info-text" class="setup-info"></p>
+        </div>
+
+        <div class="setup-group">
+          <span class="setup-label">2. Pilih Mode Recall</span>
+          <div class="option-pill-row" id="mode-pills">
+            <button type="button" class="filter-chip active" data-mode="sprint">⚡ Quick Sprint (Maks. 15)</button>
+            <button type="button" class="filter-chip" data-mode="full">📚 Full Recall (Semua)</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <span class="setup-label">3. Tipe Soal</span>
+          <div class="option-pill-row" id="type-pills">
+            <button type="button" class="filter-chip active" data-type="mix">🎲 Campuran (Seru!)</button>
+            <button type="button" class="filter-chip" data-type="mcq">🔘 Pilihan Ganda</button>
+            <button type="button" class="filter-chip" data-type="typing">⌨️ Isian Ketik</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <label class="check-row">
+            <input type="checkbox" id="quiz-shuffle" checked />
+            <span>Acak urutan soal & pilihan jawaban</span>
+          </label>
+        </div>
+
+        <button type="button" id="btn-start-quiz" class="btn-primary full-width">
+          Mulai Recall Quiz →
+        </button>
+      </div>
+    </section>
+
+    <!-- PANEL 2: KUIS BERLANGSUNG -->
+    <section id="quiz-active-view" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-badges">
+          <span id="quiz-counter" class="manga-tag tag-sky">Soal 1 / 15</span>
+          <span id="quiz-type-badge" class="manga-tag tag-lavender">Pilihan Ganda</span>
+        </div>
+        <button type="button" id="btn-finish-early" class="mini-action-btn">Selesai Lebih Awal</button>
+      </div>
+
+      <div class="progress-track quiz-progress">
+        <div id="quiz-progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <article id="quiz-card" class="quiz-card">
+        <div id="quiz-item-meta" class="focus-tags"></div>
+        <p id="quiz-prompt-label" class="quiz-prompt-label"></p>
+        <h2 id="quiz-prompt-main" class="quiz-prompt-main"></h2>
+        <p id="quiz-prompt-clue" class="quiz-prompt-clue hidden"></p>
+
+        <!-- Wadah Pilihan Ganda -->
+        <div id="quiz-options-box" class="quiz-options-box hidden"></div>
+
+        <!-- Wadah Isian Ketik -->
+        <form id="quiz-typing-form" class="quiz-typing-form hidden" autocomplete="off">
+          <input
+            type="text"
+            id="quiz-typing-input"
+            class="manga-input"
+            placeholder="Ketik kosakata bahasa Inggrisnya..."
+          />
+          <div class="typing-btn-row">
+            <button type="button" id="btn-typing-hint" class="mini-action-btn">💡 Petunjuk</button>
+            <button type="submit" id="btn-typing-submit" class="btn-primary">Cek Jawaban</button>
+          </div>
+          <p id="typing-hint-text" class="setup-info hidden"></p>
+        </form>
+
+        <!-- Umpan Balik Jawaban -->
+        <div id="quiz-feedback" class="quiz-feedback hidden">
+          <strong id="feedback-title"></strong>
+          <p id="feedback-answer"></p>
+          <p id="feedback-example" class="feedback-example"></p>
+        </div>
+
+        <button type="button" id="btn-next-question" class="btn-secondary full-width hidden">
+          Soal Berikutnya →
+        </button>
+      </article>
+    </section>
+
+    <!-- PANEL 3: HASIL KUIS -->
+    <section id="quiz-result-view" class="hidden">
+      <div class="summary-card quiz-result-card">
+        <span id="result-badge" class="manga-tag tag-mint">RECALL SELESAI!</span>
+        <h2 id="result-score-heading">Skor: 0 / 0 (0%)</h2>
+        <p id="result-comment" class="level-sub"></p>
+
+        <div id="result-wrong-section" class="wrong-list-wrap hidden">
+          <h3>Perlu Diulang Lagi (<span id="wrong-count-num">0</span> kata)</h3>
+          <div id="result-wrong-list" class="wrong-list"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-retry-wrong" class="btn-primary hidden">↻ Ulang Kata yang Salah</button>
+          <button type="button" id="btn-result-export" class="btn-secondary">💾 Unduh Backup (.json)</button>
+          <button type="button" id="btn-new-quiz" class="pill-btn">Pilih Kuis Baru</button>
+          <a href="arsip.html" class="pill-btn link-reset">Lihat Arsip</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL PENGINGAT BACKUP OTOMATIS -->
+  <div id="backup-reminder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <span class="manga-tag tag-mint">BACKUP REMINDER ★</span>
+      <h2>Recall Hari ke-7 Selesai!</h2>
+      <p id="reminder-score-text" class="modal-desc"></p>
+      <p id="reminder-backup-msg" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-reminder-backup" class="btn-primary">Unduh Backup Sekarang</button>
+        <button type="button" id="btn-reminder-later" class="btn-ghost">Nanti Saja</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data-vocab.js"></script>
+  <script src="data-vocab-extra.js"></script>
+  <script src="recall.js"></script>
+  <script src="speech.js"></script>
+  <script src="pwa.js"></script>
+  <script src="vocab-notes.js"></script>
+</body>
+</html>

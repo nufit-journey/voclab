@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level & Kategori — VocLab</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffe58f" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar stagger" style="--i: 0">
+      <a href="index.html" class="pill-btn link-reset">← Beranda</a>
+      <div class="topbar-actions">
+        <a href="setoran.html" class="pill-btn link-reset">🎯 Setoran</a>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Ganti mode terang/gelap">🌙</button>
+      </div>
+    </header>
+
+    <!-- Header Ringkasan Total -->
+    <section class="setoran-header stagger" style="--i: 1">
+      <div class="setoran-title-row">
+        <div>
+          <span class="manga-tag tag-sky">LEVEL UP MAP</span>
+          <h1 class="setoran-heading">Pilih Level & Kategori</h1>
+          <p class="level-sub">
+            Jelajahi seluruh <strong>336 kosakata (Minggu 1–8)</strong> dari <em>Daily Basic</em> sampai <em>Docs & Error</em>.
+          </p>
+        </div>
+        <div class="total-badge-box">
+          <span class="total-badge-label">Total Hafal</span>
+          <strong id="total-mastered-text">0 / 168</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div id="total-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peta Jalur Level (Klik untuk Filter Level) -->
+    <section id="level-roadmap" class="roadmap-grid stagger" style="--i: 2"></section>
+
+    <!-- Panel Filter: Minggu, Kategori, Status & Cari -->
+    <section class="filter-panel stagger" style="--i: 3">
+      <div class="filter-top-controls">
+        <input
+          type="search"
+          id="search-input"
+          class="manga-input search-input"
+          placeholder="🔍 Cari kata Inggris atau artinya..."
+        />
+        <select id="status-filter" class="status-select" aria-label="Filter status hafalan">
+          <option value="all">Semua Status</option>
+          <option value="paten">✓ Sudah Hafal</option>
+          <option value="ragu">↻ Antre Ulang</option>
+          <option value="baru">Belum Dicentang</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">Minggu:</span>
+        <div id="week-chips" class="chip-wrap"></div>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">Kategori:</span>
+        <div id="category-chips" class="chip-wrap"></div>
+      </div>
+
+      <div class="filter-meta-bar">
+        <span id="result-count-text">Menampilkan 168 kosakata</span>
+        <div class="filter-meta-actions">
+          <button type="button" id="btn-toggle-all-meaning" class="mini-action-btn">👀 Buka Semua Arti</button>
+          <button type="button" id="btn-reset-filter" class="mini-action-btn">↺ Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Hasil Filter -->
+    <section id="explore-grid" class="vocab-list-grid"></section>
+  </div>
+
+  <script src="data-vocab.js"></script>
+  <script src="data-vocab-extra.js"></script>
+  <script src="levelup.js"></script>
+  <script src="speech.js"></script>
+  <script src="pwa.js"></script>
+  <script src="vocab-notes.js"></script>
+</body>
+</html>

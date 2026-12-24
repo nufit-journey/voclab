@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VocLab — Setoran Vocab Harian & IT</title>
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ffe58f" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar stagger" style="--i: 0">
+      <div class="brand">
+        <span class="brand-badge">★</span>
+        <span class="brand-name">VocLab</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-edit-name" class="pill-btn" title="Ubah nama panggilan">
+          <span id="nav-user-name">Tamu</span> ✎
+        </button>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="Ganti mode terang/gelap">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Panel dengan Pesawat Kertas & Garis Putus-putus -->
+    <main>
+      <section class="hero-card stagger" style="--i: 1">
+        <!-- SVG Latar Pesawat Kertas Terbang -->
+        <svg
+          class="plane-scene"
+          viewBox="0 0 920 220"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <!-- Jalur garis putus-putus bergerak -->
+          <path
+            id="flight-path"
+            class="flight-trail"
+            d="M -50 155 C 110 155, 190 55, 310 95 C 395 125, 420 185, 365 185 C 315 185, 325 105, 420 85 C 540 60, 680 155, 970 50"
+          />
+
+          <!-- Aksen bintang kecil ala manga -->
+          <path class="sparkle" d="M 165 68 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z" />
+          <path class="sparkle sparkle-2" d="M 760 148 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" />
+
+          <!-- Pesawat kertas yang mengikuti jalur persis -->
+          <g class="paper-plane">
+            <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#flight-path" />
+            </animateMotion>
+            <polygon class="plane-top" points="22,0 -16,-14 -7,0" />
+            <polygon class="plane-bottom" points="22,0 -7,0 -16,14" />
+            <polygon class="plane-fold" points="22,0 -7,0 -13,7" />
+          </g>
+        </svg>
+
+        <!-- Konten Utama Hero -->
+        <div class="hero-content">
+          <div class="hero-tags">
+            <span class="manga-tag tag-yellow">CHAPTER 01</span>
+            <span class="manga-tag tag-mint" id="global-counter-badge">
+              ✨ Jejak pengguna: <strong id="global-user-count">1</strong>
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Hai, <span id="greeting-name" class="accent-highlight">Pejuang Vocab</span>!
+          </h1>
+          <p class="hero-subtitle">
+            Setor <strong>5–7 kosakata</strong> tiap hari dari bahasa sehari-hari sampai istilah
+            dunia IT, lalu uji ingatanmu di <strong>Recall Hari ke-7</strong>.
+          </p>
+
+        
+        
+          <div class="hero-cta-row">
+           <a href="setoran.html" class="btn-primary link-reset">Mulai Setoran Hari Ini →</a>
+      <a href="levelup.html" class="btn-secondary link-reset">Pilih Level & Kategori</a>
+         </div>
+        </div>
+      </section>
+
+      <!-- Grid Status / Menu Cepat dengan Stagger -->
+      <section class="menu-grid">
+        <article class="panel-card card-pink stagger" style="--i: 2" onclick="location.href='setoran.html'">
+          <span class="card-badge">DAILY</span>
+          <h2>Setoran Harian</h2>
+          <p>Target hari ini: <strong id="daily-target-text">5</strong> kata siap diceklis.</p>
+          <div class="mini-progress">
+            <span id="streak-text">🔥 Streak: 0 hari</span>
+          </div>
+        </article>
+
+        <article class="panel-card card-sky stagger" style="--i: 3" onclick="location.href='levelup.html'">
+          <span class="card-badge">LEVEL UP</span>
+          <h2>Daily → Tech IT</h2>
+          <p>Naik bertahap dari <em>verb</em> & makanan sampai istilah <em>database</em> dan error docs.</p>
+        </article>
+
+        <article class="panel-card card-yellow stagger" style="--i: 4" onclick="location.href='recall.html'">
+          <span class="card-badge">DAY 7</span>
+          <h2>Recall Quiz</h2>
+          <p>Kuis mingguan (<em>Full</em> atau <em>Quick Sprint</em>) biar hafalan nggak cuma numpuk.</p>
+        </article>
+
+        <article class="panel-card card-lavender stagger" style="--i: 5" onclick="location.href='arsip.html'">
+          <span class="card-badge">BACKUP</span>
+          <h2>Arsip & JSON</h2>
+          <p>Simpan progres lokal kapan saja tanpa ribet daftar email.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal "Login" Super Ringan (Cukup Nama Panggilan) -->
+  <div id="nickname-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nick-title">
+    <div class="modal-card">
+      <div class="manga-tag tag-pink">WELCOME!</div>
+      <h2 id="nick-title">Mau dipanggil siapa nih?</h2>
+      <p class="modal-desc">
+        Nggak perlu email atau password! Cukup isi nama panggilan favoritmu — tersimpan lokal di browser ini.
+      </p>
+
+      <form id="nickname-form" autocomplete="off">
+        <input
+          type="text"
+          id="nickname-input"
+          class="manga-input"
+          placeholder="Contoh: Rull, Miko, Sora..."
+          maxlength="24"
+          required
+        />
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Simpan & Mulai! ★</button>
+          <button type="button" id="btn-skip-nick" class="btn-ghost">Nanti aja</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+  <script src="stats.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>
